@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gpt-image-mcp"
+version = "0.1.0"
+description = "MCP server that generates images with OpenAI gpt-image-2 — via configurable OpenAI-compatible endpoints."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["mcp", "model-context-protocol", "image-generation", "gpt-image", "openai", "claude"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+  "Intended Audience :: Developers",
+]
+dependencies = [
+  "mcp>=1.8,<2",
+  "openai>=1.0",
+]
+
+[project.scripts]
+"gpt-image-mcp" = "gpt_image_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Garfield-Wuu/gpt-image-mcp"
+Repository = "https://github.com/Garfield-Wuu/gpt-image-mcp"
+"Bug Tracker" = "https://github.com/Garfield-Wuu/gpt-image-mcp/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1", "ruff>=0.5", "build>=1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gpt_image_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/gpt_image_mcp", "README.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
