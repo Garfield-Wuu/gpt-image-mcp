@@ -1,25 +1,54 @@
 # gpt-image-mcp
 
-> Generate images with **OpenAI `gpt-image-2`** directly from your MCP client (Claude Code, and any MCP host) — or from the command line.
+> **Give Claude Code the image-generation superpower.** Say "draw me a picture", and
+> Claude Code generates it right in your conversation using OpenAI **`gpt-image-2`** —
+> no need to switch apps or copy prompts.
 >
-> 通过 MCP 客户端(Claude Code 及任何 MCP 宿主)或命令行,直接用 **OpenAI `gpt-image-2`** 生图。
+> **让 Claude Code 拥有生图超能力。** 在对话里直接说"帮我画一张图",Claude Code 就用
+> OpenAI **`gpt-image-2`** 当场生成——不用切换应用,也不用复制提示词。
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](#requirements)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![MCP](https://img.shields.io/badge/model_ctx_protocol-1.8-6a4caf)](https://modelcontextprotocol.io)
 
-A tiny, dependency-light MCP server that turns a natural-language request into a local
-PNG, rendered by OpenAI's **gpt-image-2** model. Works against the official OpenAI API
-*or* any OpenAI-compatible endpoint (resellers, proxies, self-hosted gateways) via a
-single environment variable.
+## 🎯 What is this? / 这是什么?
 
-一个轻量、零冗余依赖的 MCP server,把你的自然语言请求渲染成本地 PNG,由 OpenAI **gpt-image-2**
-模型生成。既可连官方 OpenAI API,*也可*通过单个环境变量切换任意 OpenAI 兼容端点(中转商、代理、自建网关)。
+**For Claude Code users:** this project plugs `gpt-image-2` image generation straight
+into Claude Code as an MCP server. Install once, register once, and Claude Code gains a
+native `generate_image` ability — you describe the image in plain language (any
+language), and Claude Code produces the prompt, calls `gpt-image-2`, and hands you a
+local PNG. If you've ever wanted Claude to "just draw it" instead of explaining it, this
+is the missing piece.
+
+**给 Claude Code 用户:** 这个项目以 MCP server 的形式,把 `gpt-image-2` 生图能力直接接进
+Claude Code。装一次、注册一次,Claude Code 就多出一个原生 `generate_image` 能力——你用
+自然语言(任何语言)描述想要的图,Claude Code 负责优化提示词、调用 `gpt-image-2`、
+把本地 PNG 交给你。如果你的 Claude 曾经只会"解释"而不会"画出来",这就是缺的那块拼图。
+
+It also works as a standalone CLI and with any other MCP host — the same core, everywhere.
+同时它也可作为独立 CLI 使用,并兼容任意其他 MCP 宿主——同一套核心,处处可用。
+
+Workflow / 工作流:
+
+```
+You: "画一只戴宇航头盔的橘猫,星际背景,电影感布光"
+  ↓  Claude Code 把口语优化成专业英文提示词(自动完成)
+  ↓  gpt-image-mcp 调 OpenAI gpt-image-2
+  ↓  PNG 落盘 → 返回本地绝对路径
+You: 收图 ✓
+```
 
 ---
 
 ## ✨ Features / 特性
 
+- **Native Claude Code integration.** Register once, and Claude Code gains a real
+  `generate_image` tool — describe any scene in plain language, get a local PNG back
+  inside your chat. **No ChatGPT Plus subscription needed** — just any
+  `gpt-image-2`-capable API key.
+- **Claude Code 原生集成。** 注册一次,Claude Code 就拥有真正的 `generate_image` 工具——用
+  自然语言描述任何场景,在对话内就能拿到本地 PNG。**无需 ChatGPT Plus 订阅**,只需一个支持
+  `gpt-image-2` 的 API key。
 - **Two entrypoints, one core.** The same generation logic powers both an MCP server
   and a plain CLI.
 - **双入口,单核心。** 同一套生图逻辑支撑 MCP server 与纯 CLI。
@@ -107,6 +136,18 @@ Restart Claude Code, and two tools become available: / 重启 Claude Code,两个
   ```
   Parameters / 参数: `prompt` (required / 必填), `size`, `quality`, `out_name`.
 - **`list_images`** — list previously generated PNGs (newest first). 列出之前生成的 PNG(新→旧)。
+
+**What to say in Claude Code / 在 Claude Code 里怎么说:**
+
+> "画一张:一只戴宇航头盔的橘猫,星际背景,电影感布光,高清。" → 触发 `generate_image`
+>
+> "帮我生成一张 1536x1024 横向的高清海报:赛博朋克城市雨夜,霓虹倒影。" → 指定尺寸 + 质量
+>
+> "之前生成过哪些图?" → 触发 `list_images`
+
+No magic syntax needed — just describe the image in your own words, in any language.
+Claude Code handles the rest. / 不需要任何特殊语法,用自己的话、任何语言描述想要的图即可,
+其余交给 Claude Code。
 
 Verify it's connected / 验证已连接:
 
