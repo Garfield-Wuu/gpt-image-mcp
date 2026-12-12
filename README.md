@@ -56,19 +56,13 @@ You: got your image ✓
 - Python **3.10+**
 - An OpenAI API key, or an OpenAI-compatible endpoint (reseller / gateway / self-hosted)
   that serves `gpt-image-2` (or a compatible model you set via `GPT_IMAGE_MODEL`).
-- Python installable via `pip` or `uv`.
+- Git and `pip`.
 
 ## 📦 Install
 
-### From PyPI
+### Install from GitHub source
 
-```bash
-pip install gpt-image-mcp           # pip
-# or
-uv tool install gpt-image-mcp       # uv
-```
-
-### From source
+The `gpt-image-mcp` package on PyPI is a different project. Install from the GitHub repository below.
 
 ```bash
 git clone https://github.com/Garfield-Wuu/gpt-image-mcp
