@@ -49,19 +49,13 @@ Claude Code。装一次、注册一次,Claude Code 就多出一个原生 `genera
 - Python **3.10+**
 - OpenAI API key,或提供 `gpt-image-2`(或通过 `GPT_IMAGE_MODEL` 指定的兼容模型)的
   OpenAI 兼容端点(中转商 / 网关 / 自托管)。
-- 可用 `pip` 或 `uv` 安装。
+- Git 和 `pip`。
 
 ## 📦 安装
 
-### 从 PyPI
+### 从 GitHub 源码安装
 
-```bash
-pip install gpt-image-mcp           # pip
-# 或
-uv tool install gpt-image-mcp       # uv
-```
-
-### 从源码
+PyPI 上的 `gpt-image-mcp` 同名包来自另一个项目。请从下面的 GitHub 仓库安装。
 
 ```bash
 git clone https://github.com/Garfield-Wuu/gpt-image-mcp
